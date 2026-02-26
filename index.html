@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shadow Clone Jutsu AR</title>
+
+    <!-- Google Fonts for Anime/Primitive Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Teko:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Hidden video element for raw webcam feed -->
+        <video id="webcam" autoplay playsinline muted></video>
+
+        <!-- Canvas for rendering the AR experience -->
+        <canvas id="ar-canvas"></canvas>
+
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+
+            <!-- Naruto Logo -->
+            <img src="./assets/naruto_logo.svg" id="naruto-logo" alt="Naruto Logo">
+
+            <!-- Grunge/Halftone Overlay for primitive look -->
+            <div class="crt-overlay"></div>
+
+            <div id="loading-screen">
+                <div class="spinner-primitive"></div>
+                <div class="chakra-text" id="loading-text">INITIALIZING CHAKRA...</div>
+            </div>
+
+            <div id="start-screen" class="hidden">
+                <h1 class="title">SHADOW CLONE JUTSU</h1>
+                <p class="subtitle">PERFORM THE CLONE SEAL TO ACTIVATE</p>
+                <div class="seal-preview">
+                    <img src="./assets/shadow_clone_seal.png" alt="Clone Seal Hand Gesture" class="guide-image-large">
+                    <p class="seal-hint">Bring Hands Together (Cross Fingers)</p>
+                </div>
+                <button id="start-btn">START EXPERIENCE</button>
+            </div>
+
+            <!-- Guide stays on screen until jutsu activated -->
+            <div id="guide-container" class="hidden">
+                <img src="./assets/shadow_clone_seal.png" alt="Clone Seal Hand Gesture" class="guide-image">
+                <div class="guide-text">FORM THE SEAL</div>
+            </div>
+
+            <div id="hud" class="hidden">
+                <div id="status-text">READY</div>
+
+            </div>
+
+            <div id="error-screen" class="hidden">
+                <div class="error-text" id="error-msg">PLEASE ALLOW CAMERA ACCESS TO USE THIS JUTSU.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Audio Placeholder: Put your jutsu_sound.mp3 in the assets folder -->
+    <audio id="jutsu-audio" src="./assets/jutsu_sound.mp3" preload="auto"></audio>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
