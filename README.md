@@ -1,72 +1,48 @@
 # Shadow Clone Jutsu AR
 
-Welcome to the **Shadow Clone Jutsu AR** application! This is a web-based Augmented Reality (AR) experience that allows users to perform the iconic Shadow Clone Jutsu (Kage Bunshin no Jutsu) from Naruto. Using computer vision and hand tracking, the app detects when you form the appropriate hand seal and visually spawns multiple shadow clones of yourself on screen, accompanied by authentic visuals and sound effects.
+**Make the hand seal and your screen fills with shadow clones of you.** A webcam effect inspired by Naruto, running fully in the browser.
 
-## ✨ Features
+**[Try it live](https://bhavishyasingla1.github.io/jutsu-web/)** (needs a webcam)
 
-- **Real-time Hand Pose Normalization:** Uses Google's MediaPipe to detect hand coordinate positions directly from your webcam.
-- **Selfie Segmentation:** Accurately cuts out the user from the background to create high-quality shadow clones.
-- **Dynamic Clone Generation:** When the hand seal is triggered, 7 to 9 clone variants are placed strategically around the original user, without colliding with each other.
-- **Naruto Theme & Aesthetics:** A stylized interface featuring custom fonts (Permanent Marker & Teko), smoke effects, and a custom Naruto logo.
-- **Immersive Effects:** Triggers a sound effect when the jutsu is activated, bringing the anime experience to life.
+![One person in front with many shadow clones behind](docs/screenshots/clones.jpg)
 
-## 🛠️ Technologies Used
+## How to use
 
-- **HTML5 / Canvas API:** Core rendering engine for the UI and the AR video stream.
-- **Vanilla CSS3:** Custom styles to craft the theme, animations, and overlays.
-- **Vanilla JavaScript:** Application logic binding the AR models, audio triggers, and DOM updates.
-- **MediaPipe (by Google):**
-  - `Hands`: To detect finger landmarks and recognize the hand seal.
-  - `Selfie Segmentation`: To separate the user from their background and draw the clones.
-  - `Camera Utils & Drawing Utils`: Helper functions for managing the camera feed and rendering landmarks.
+1. Open the live link, allow the camera and press **Start Experience**.
+2. Sit so your head and shoulders are in the frame.
+3. Bring both hands together and cross your fingers like the picture on the screen.
+4. Smoke appears, then your clones.
 
-## 🚀 How to Run Locally
+![Start screen showing the hand seal to copy](docs/screenshots/start.jpg)
 
-Since this application utilizes the device's webcam and requires loading external assets, you will need a local web server to run it. 
+## Run it on your computer
 
-### Using Node.js / NPX:
+Browsers only allow the camera on `https` or `localhost`, so start a small local server instead of double-clicking the file:
+
 ```bash
-# Navigate to the project directory
-cd /path/to/jutsu-web
-
-# Serve the folder using a static server
-npx serve .
+git clone https://github.com/bhavishyasingla1/jutsu-web.git
+cd jutsu-web
+python3 -m http.server 8000
 ```
 
-### Using Python:
-```bash
-# Python 3
-python -m http.server 8000
-```
+Open `http://localhost:8000` and allow the camera.
 
-Once the server is running, open your browser and navigate to `http://localhost:8000` or the address provided by `npx serve`.
+## How it works
 
-## 🥷 How to Use
+- **MediaPipe Hands** checks if both hands are making the crossed-finger seal.
+- **MediaPipe Selfie Segmentation** cuts you out from your background.
+- The canvas draws that cut-out many times at different sizes, smaller ones at the back, with you in front.
+- There is a 3-second gap between two jutsus, so it does not fire again and again.
 
-1. **Allow Camera Access:** Upon loading the page, the application will initialize and request permission to use your webcam.
-2. **Click Start:** Click the "Start Experience" button to clear the introduction screen.
-3. **Perform the Seal:** Bring your hands together in front of the camera, replicating the cross-fingers seal pattern shown on the screen guide.
-4. **Jutsu Activation!:** When the correct seal is detected:
-   - The sound effect will trigger.
-   - Smoke particles will briefly appear.
-   - 7 to 9 shadow clones (segmented copies of yourself) will materialize around you.
+## Good to know
 
-## 📂 File Structure
+- There is no sound file in this repo. To add sound, put your own file at `assets/jutsu_sound.mp3`.
+- This is a fan project for learning. Naruto belongs to its owners.
 
-```text
-jutsu-web/
-├── index.html        # Main HTML layout, imports, and UI templates
-├── style.css         # Styling for the HUD, loading screen, and AR overlays
-├── script.js         # Core logic: Setup, Camera loop, MediaPipe handlers
-└── assets/           # Directory for audio and visual assets
-    ├── naruto_logo.svg         # The Naruto logo shown in top right
-    ├── shadow_clone_seal.png   # Hand seal guide image
-    └── jutsu_sound.mp3         # Jutsu activation sound effect
-```
+## Privacy
 
-## ⚠️ Notes
-- Hand tracking and segmentation are performed entirely client-side using WebAssembly and WebGL, which ensures privacy since no image data leaves your device.
-- For the best experience, ensure that you are in a well-lit area so your hands and face can be easily tracked by MediaPipe. 
+The camera is only used inside your browser. No video is uploaded or saved.
 
 ---
-*Created as part of an Advanced Agentic Coding session designed to polish and perfect a legendary anime AR experience.*
+
+Made by [Bhavishya Singla](https://bhavishyasingla.com). I build things with AI and show you how. [GitHub](https://github.com/bhavishyasingla1) · [LinkedIn](https://www.linkedin.com/in/bhavishyasingla1/)
